@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Astro v5.13.2">
+    <title>My Gallery</title>
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/masonry/">
+    <script src="https://getbootstrap.com/docs/5.3/assets/js/color-modes.js"></script>
+    <link href="https://getbootstrap.com/docs/5.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="my.css" rel="stylesheet">
+    <link rel="apple-touch-icon" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/apple-touch-icon.png" sizes="180x180">
+    <link rel="icon" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="manifest" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/manifest.json">
+    <link rel="mask-icon" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/safari-pinned-tab.svg" color="#712cf9">
+    <link rel="icon" href="https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon.ico">
+    <meta name="theme-color" content="#712cf9">
+    <style>
+
+        #top {
+            padding-bottom: 15px;
+            text-align: center;
+        }
+
+        .card-user, .card-date, .card-tag {
+            font-size: 0.75rem;
+            color: #a4a4a4;
+        }
+
+        .card-tag {
+            text-align: right;
+        }
+        
+        .bd-placeholder-img {
+            font-size: 1.125rem;
+            text-anchor: middle;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none
+        }
+
+        @media (min-width: 768px) {
+            .bd-placeholder-img-lg {
+                font-size: 3.5rem
+            }
+
+            #top {
+                text-align: left;
+            }
+
+        }
+
+        .b-example-divider {
+            width: 100%;
+            height: 3rem;
+            background-color: #0000001a;
+            border: solid rgba(0, 0, 0, .15);
+            border-width: 1px 0;
+            box-shadow: inset 0 .5em 1.5em #0000001a, inset 0 .125em .5em #00000026
+        }
+
+        .b-example-vr {
+            flex-shrink: 0;
+            width: 1.5rem;
+            height: 100vh
+        }
+
+        .bi {
+            vertical-align: -.125em;
+            fill: currentColor
+        }
+
+        .nav-scroller {
+            position: relative;
+            z-index: 2;
+            height: 2.75rem;
+            overflow-y: hidden
+        }
+
+        .nav-scroller .nav {
+            display: flex;
+            flex-wrap: nowrap;
+            padding-bottom: 1rem;
+            margin-top: -1px;
+            overflow-x: auto;
+            text-align: center;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch
+        }
+
+        .btn-bd-primary {
+            --bd-violet-bg: #712cf9;
+            --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+            --bs-btn-font-weight: 600;
+            --bs-btn-color: var(--bs-white);
+            --bs-btn-bg: var(--bd-violet-bg);
+            --bs-btn-border-color: var(--bd-violet-bg);
+            --bs-btn-hover-color: var(--bs-white);
+            --bs-btn-hover-bg: #6528e0;
+            --bs-btn-hover-border-color: #6528e0;
+            --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+            --bs-btn-active-color: var(--bs-btn-hover-color);
+            --bs-btn-active-bg: #5a23c8;
+            --bs-btn-active-border-color: #5a23c8
+        }
+
+        .bd-mode-toggle {
+            z-index: 1500
+        }
+
+        .bd-mode-toggle .bi {
+            width: 1em;
+            height: 1em
+        }
+
+        .bd-mode-toggle .dropdown-menu .active .bi {
+            display: block !important
+        }
+    </style>
+</head>
+
+<body> <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+        <symbol id="check2" viewBox="0 0 16 16">
+            <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path>
+        </symbol>
+        <symbol id="circle-half" viewBox="0 0 16 16">
+            <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path>
+        </symbol>
+        <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+            <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path>
+            <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path>
+        </symbol>
+        <symbol id="sun-fill" viewBox="0 0 16 16">
+            <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path>
+        </symbol>
+    </svg>
+    
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div id="top" class="mb-4">
+                    <h1>Add New Item</h1>
+                    <p class="text-muted">Fill out the form below to add a new item to your gallery</p>
+                </div>
+                
+                <form id="addItemForm" class="card p-4 shadow">
+                    <!-- Title Field -->
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                        <div class="invalid-feedback" id="titleError"></div>
+                    </div>
+                    
+                    <!-- Description Field -->
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+                        <div class="invalid-feedback" id="descriptionError"></div>
+                    </div>
+                    
+                    <!-- Image URL Field -->
+                    <div class="mb-3">
+                        <label for="imageUrl" class="form-label">Image URL <span class="text-danger">*</span></label>
+                        <input type="url" class="form-control" id="imageUrl" name="imageUrl" placeholder="https://example.com/image.jpg" required>
+                        <div class="invalid-feedback" id="imageUrlError"></div>
+                        <div class="form-text">Please provide a valid image URL</div>
+                    </div>
+                    
+                    <!-- Author Field -->
+                    <div class="mb-3">
+                        <label for="author" class="form-label">Author <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="author" name="author" required>
+                        <div class="invalid-feedback" id="authorError"></div>
+                    </div>
+                    
+                    <!-- Date Field -->
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="date" name="date">
+                        <div class="invalid-feedback" id="dateError"></div>
+                    </div>
+                    
+                    <!-- Tags Field -->
+                    <div class="mb-4">
+                        <label for="tags" class="form-label">Tags</label>
+                        <input type="text" class="form-control" id="tags" name="tags" placeholder="e.g. #nature #photography #sunset">
+                        <div class="form-text">Separate multiple tags with spaces (e.g. #nature #mountains)</div>
+                        <div class="invalid-feedback" id="tagsError"></div>
+                    </div>
+                    
+                    <!-- Image Preview -->
+                    <div class="mb-4" id="imagePreviewContainer" style="display: none;">
+                        <label class="form-label">Image Preview</label>
+                        <div class="text-center">
+                            <img id="imagePreview" src="" alt="Preview" class="img-fluid rounded" style="max-height: 200px;">
+                        </div>
+                    </div>
+                    
+                    <!-- Form Buttons -->
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // 폼 요소와 버튼들 가져오기
+        const form = document.getElementById('addItemForm');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const titleInput = document.getElementById('title');
+        const descriptionInput = document.getElementById('description');
+        const imageUrlInput = document.getElementById('imageUrl');
+        const authorInput = document.getElementById('author');
+        const dateInput = document.getElementById('date');
+        const tagsInput = document.getElementById('tags');
+        const imagePreview = document.getElementById('imagePreview');
+        const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+        
+        // 오늘 날짜를 기본값으로 설정
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        
+        // 이미지 URL 입력 시 미리보기 표시
+        imageUrlInput.addEventListener('input', function() {
+            const url = this.value.trim();
+            if (url && isValidUrl(url)) {
+                imagePreview.src = url;
+                imagePreviewContainer.style.display = 'block';
+                imagePreview.onerror = function() {
+                    imagePreviewContainer.style.display = 'none';
+                };
+            } else {
+                imagePreviewContainer.style.display = 'none';
+            }
+        });
+        
+        // URL 유효성 검사 함수
+        function isValidUrl(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+        
+        // 필드 검증 함수들
+        function validateTitle() {
+            const title = titleInput.value.trim();
+            const titleError = document.getElementById('titleError');
+            
+            if (!title) {
+                titleInput.classList.add('is-invalid');
+                titleError.textContent = 'Title is required.';
+                return false;
+            } else if (title.length < 3) {
+                titleInput.classList.add('is-invalid');
+                titleError.textContent = 'Title must be at least 3 characters long.';
+                return false;
+            } else if (title.length > 100) {
+                titleInput.classList.add('is-invalid');
+                titleError.textContent = 'Title must be less than 100 characters.';
+                return false;
+            } else {
+                titleInput.classList.remove('is-invalid');
+                titleInput.classList.add('is-valid');
+                return true;
+            }
+        }
+        
+        function validateDescription() {
+            const description = descriptionInput.value.trim();
+            const descriptionError = document.getElementById('descriptionError');
+            
+            if (!description) {
+                descriptionInput.classList.add('is-invalid');
+                descriptionError.textContent = 'Description is required.';
+                return false;
+            } else if (description.length < 10) {
+                descriptionInput.classList.add('is-invalid');
+                descriptionError.textContent = 'Description must be at least 10 characters long.';
+                return false;
+            } else if (description.length > 500) {
+                descriptionInput.classList.add('is-invalid');
+                descriptionError.textContent = 'Description must be less than 500 characters.';
+                return false;
+            } else {
+                descriptionInput.classList.remove('is-invalid');
+                descriptionInput.classList.add('is-valid');
+                return true;
+            }
+        }
+        
+        function validateImageUrl() {
+            const imageUrl = imageUrlInput.value.trim();
+            const imageUrlError = document.getElementById('imageUrlError');
+            
+            if (!imageUrl) {
+                imageUrlInput.classList.add('is-invalid');
+                imageUrlError.textContent = 'Image URL is required.';
+                return false;
+            } else if (!isValidUrl(imageUrl)) {
+                imageUrlInput.classList.add('is-invalid');
+                imageUrlError.textContent = 'Please enter a valid URL.';
+                return false;
+            } else if (!imageUrl.match(/\.(jpg|jpeg|png|gif|webp)$/i)) {
+                imageUrlInput.classList.add('is-invalid');
+                imageUrlError.textContent = 'URL must point to an image file (jpg, jpeg, png, gif, webp).';
+                return false;
+            } else {
+                imageUrlInput.classList.remove('is-invalid');
+                imageUrlInput.classList.add('is-valid');
+                return true;
+            }
+        }
+        
+        function validateAuthor() {
+            const author = authorInput.value.trim();
+            const authorError = document.getElementById('authorError');
+            
+            if (!author) {
+                authorInput.classList.add('is-invalid');
+                authorError.textContent = 'Author name is required.';
+                return false;
+            } else if (author.length < 2) {
+                authorInput.classList.add('is-invalid');
+                authorError.textContent = 'Author name must be at least 2 characters long.';
+                return false;
+            } else if (!/^[a-zA-Z\s]+$/.test(author)) {
+                authorInput.classList.add('is-invalid');
+                authorError.textContent = 'Author name must contain only letters and spaces.';
+                return false;
+            } else {
+                authorInput.classList.remove('is-invalid');
+                authorInput.classList.add('is-valid');
+                return true;
+            }
+        }
+        
+        function validateTags() {
+            const tags = tagsInput.value.trim();
+            const tagsError = document.getElementById('tagsError');
+            
+            if (!tags) {
+                // Tags는 선택 사항이므로 비어있어도 유효
+                tagsInput.classList.remove('is-invalid');
+                tagsInput.classList.remove('is-valid');
+                return true;
+            }
+            
+            // 태그 형식 검증: #으로 시작하고 공백으로 구분
+            const tagPattern = /^(#[a-zA-Z0-9_]+(\s+#[a-zA-Z0-9_]+)*)?$/;
+            
+            if (!tagPattern.test(tags)) {
+                tagsInput.classList.add('is-invalid');
+                tagsError.textContent = 'Tags must start with # and be separated by spaces (e.g. #nature #mountains).';
+                return false;
+            }
+            
+            // 개별 태그 검증
+            const tagArray = tags.split(/\s+/).filter(tag => tag.length > 0);
+            
+            for (let tag of tagArray) {
+                if (!tag.startsWith('#')) {
+                    tagsInput.classList.add('is-invalid');
+                    tagsError.textContent = 'Each tag must start with # symbol.';
+                    return false;
+                }
+                
+                if (tag.length < 2) {
+                    tagsInput.classList.add('is-invalid');
+                    tagsError.textContent = 'Each tag must have at least one character after #.';
+                    return false;
+                }
+                
+                if (tag.length > 20) {
+                    tagsInput.classList.add('is-invalid');
+                    tagsError.textContent = 'Each tag must be less than 20 characters.';
+                    return false;
+                }
+            }
+            
+            // 중복 태그 검증
+            const uniqueTags = [...new Set(tagArray.map(tag => tag.toLowerCase()))];
+            if (uniqueTags.length !== tagArray.length) {
+                tagsInput.classList.add('is-invalid');
+                tagsError.textContent = 'Duplicate tags are not allowed.';
+                return false;
+            }
+            
+            // 태그 개수 제한 (최대 5개)
+            if (tagArray.length > 5) {
+                tagsInput.classList.add('is-invalid');
+                tagsError.textContent = 'Maximum 5 tags are allowed.';
+                return false;
+            }
+            
+            tagsInput.classList.remove('is-invalid');
+            tagsInput.classList.add('is-valid');
+            return true;
+        }
+        
+        // 실시간 검증을 위한 이벤트 리스너들
+        titleInput.addEventListener('blur', validateTitle);
+        titleInput.addEventListener('input', function() {
+            if (this.classList.contains('is-invalid')) {
+                validateTitle();
+            }
+        });
+        
+        descriptionInput.addEventListener('blur', validateDescription);
+        descriptionInput.addEventListener('input', function() {
+            if (this.classList.contains('is-invalid')) {
+                validateDescription();
+            }
+        });
+        
+        imageUrlInput.addEventListener('blur', validateImageUrl);
+        imageUrlInput.addEventListener('input', function() {
+            if (this.classList.contains('is-invalid')) {
+                validateImageUrl();
+            }
+        });
+        
+        authorInput.addEventListener('blur', validateAuthor);
+        authorInput.addEventListener('input', function() {
+            if (this.classList.contains('is-invalid')) {
+                validateAuthor();
+            }
+        });
+        
+        tagsInput.addEventListener('blur', validateTags);
+        tagsInput.addEventListener('input', function() {
+            if (this.classList.contains('is-invalid')) {
+                validateTags();
+            }
+        });
+        
+        // 폼 제출 처리
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 모든 필드 검증
+            const isTitleValid = validateTitle();
+            const isDescriptionValid = validateDescription();
+            const isImageUrlValid = validateImageUrl();
+            const isAuthorValid = validateAuthor();
+            const isTagsValid = validateTags();
+            
+            // 모든 검증이 통과되면 제출
+            if (isTitleValid && isDescriptionValid && isImageUrlValid && isAuthorValid && isTagsValid) {
+                alert('Item added successfully!');
+                // 실제 구현에서는 여기서 데이터를 서버로 전송하거나 로컬 스토리지에 저장
+                // 성공 후 index.html로 리다이렉트
+                window.location.href = 'index.html';
+            } else {
+                // 검증 실패 시 첫 번째 오류 필드로 스크롤
+                const firstInvalidField = form.querySelector('.is-invalid');
+                if (firstInvalidField) {
+                    firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstInvalidField.focus();
+                }
+            }
+        });
+        
+        // 취소 버튼 클릭 시 index.html로 이동
+        cancelBtn.addEventListener('click', function() {
+            if (confirm('Are you sure you want to cancel? All entered data will be lost.')) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+    <script src="/docs/5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" class="astro-vvvwv3sm"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha384-GNFwBvfVxBkLMJpYMOABq3c+d3KnQxudP/mGPkzpZSTYykLBNsZEnG2D9G/X/+7D" crossorigin="anonymous" class="astro-vvvwv3sm"></script>
+</body>
+
+</html>
